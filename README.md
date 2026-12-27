@@ -2,8 +2,8 @@
 
 Food ordering for AI assistants: a commerce API, a remote MCP server and a web agent that uses the same MCP tools.
 
-**Live:** ADD_LIVE_LINK
-**MCP endpoint:** ADD_LIVE_LINK/mcp (Streamable HTTP, bearer token)
+**Live:** https://twiggy-genie-jrff.onrender.com
+**MCP endpoint:** https://twiggy-genie-jrff.onrender.com/mcp (Streamable HTTP, bearer token)
 
 ## Test logins
 `veg@demo.com` and `nonveg@demo.com`, password `demo12345` (Bengaluru).
@@ -45,7 +45,21 @@ Tools: search_restaurants, get_menu, add_to_cart, view_cart, preview_order, plac
 - Chat history is kept in memory.
 
 ## Eval results
-PASTE_eval_results.md_HERE
+Model: `openai/gpt-oss-120b` on Groq's free tier. If a run that needs a cart ends without one, the script sends one follow-up asking to add the best option.
+
+- Intents attempted: 25
+- Completed: 19. Intents 20–25 errored, most likely due to Groq's rate limit.
+- Task success: 16/19 completed (16/25 counting errors as failures)
+- Constraint violations in completed runs: 0
+- Average over completed runs: 2.2 tool calls, 28.1 s latency (includes rate-limit waits), 5,154 tokens
+- Cost: $0 on the free tier
+
+Failures:
+- Intents 7 and 14 (dairy-free vegetarian dinner under ₹350) ended with an empty cart.
+- Intent 5 (10 paneer biryanis) never built a cart above ₹2,000, so the second confirmation was not exercised.
+
+
+Intents 20–25 rerun on `openai/gpt-oss-20b`:
 
 ## AI usage log
 - Claude (Anthropic) generated the code (backend, MCP server, agent, React UI, eval script, tests) and drafts of these documents.
