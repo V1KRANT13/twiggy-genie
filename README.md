@@ -66,4 +66,4 @@ Combined over both models: 20/25 passed, 0 constraint violations, 2.0 tool calls
 ## AI usage log
 - Claude (Anthropic) generated the code (backend, MCP server, agent, React UI, eval script, tests) and drafts of these documents.
 - I set up and ran the project, tested it, reported bugs and directed the UI changes.
-- At runtime the agent uses `openai/gpt-oss-120b` on Groq.
+- At runtime the agent uses `openai/gpt-oss-20b` on Groq; the main eval (intents 1-19) used `openai/gpt-oss-120b`.
