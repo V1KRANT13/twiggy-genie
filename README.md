@@ -59,7 +59,9 @@ Failures:
 - Intent 5 (10 paneer biryanis) never built a cart above ₹2,000, so the second confirmation was not exercised.
 
 
-Intents 20–25 rerun on `openai/gpt-oss-20b`:
+Intents 20-25 were rerun on `openai/gpt-oss-20b`: all 6 completed, 4 passed (intents 20 and 23 failed), 0 violations.
+
+Combined over both models: 20/25 passed, 0 constraint violations, 2.0 tool calls, 25.2 s latency and 4,937 tokens on average. Full tables: `eval_results_120b.md` (1-19) and `eval_results.md` (20-25).
 
 ## AI usage log
 - Claude (Anthropic) generated the code (backend, MCP server, agent, React UI, eval script, tests) and drafts of these documents.
