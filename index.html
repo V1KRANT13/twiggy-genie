@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Twiggy Genie</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--o:#ff5a1f;--ink:#1c1c28;--soft:#6b6b7b;--line:#eeeaf0;--sh:0 12px 32px #3a1c0f17}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:radial-gradient(#ff5a1f17 1.5px,transparent 0) 0 0/24px 24px,linear-gradient(#fff4ec,#fff 60%) fixed}
+input,select,button{font:inherit;color:inherit;min-width:0}
+input,select{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fff}input:focus,select:focus{outline:0;border-color:var(--o);box-shadow:0 0 0 4px #ff5a1f22}
+button{cursor:pointer;border:0;border-radius:14px;padding:11px 20px;font-weight:700;color:#fff;background:linear-gradient(135deg,#ff8a3d,var(--o));transition:.2s}button:hover{transform:translateY(-2px);box-shadow:0 8px 20px #ff5a1f40}button:active{transform:scale(.95)}button:disabled{opacity:.5}button:focus-visible{outline:3px solid var(--ink)}
+button.alt{background:#fff;color:var(--o);border:1.5px solid #ffd3c0}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px max(20px,calc(50% - 660px));background:#ffffffd9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{display:flex;gap:10px;align-items:center;font-size:23px;font-weight:800;letter-spacing:-.04em}.logo i{font-style:normal;color:var(--o)}
+#auth{max-width:440px;margin:40px auto;padding:34px;display:grid;gap:12px;background:#fff;border-radius:28px;box-shadow:var(--sh);animation:rise .5s}#auth h2{font-size:32px;line-height:1.1}
+.layout{max-width:1360px;margin:auto;padding:24px 20px;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:28px}
+main{display:grid;gap:20px;align-content:start;min-width:0}
+.hero{position:relative;overflow:hidden;padding:44px 36px;border-radius:32px;color:#fff;background:linear-gradient(125deg,#2b1055,#7a1f5c 45%,#ff5a1f);animation:rise .6s}
+.hero h2{font-size:clamp(34px,4.5vw,56px);line-height:1.05;letter-spacing:-.04em}.hero p{margin:12px 0 22px;max-width:28em}
+.search{position:relative;z-index:1;display:flex;gap:8px;max-width:520px;padding:8px;background:#fff;border-radius:20px;color:var(--ink)}.search input{border:0}.search button{white-space:nowrap}
+.float span{position:absolute;right:5%;top:8%;font-size:64px;animation:bob 3s ease-in-out infinite alternate}.float span:nth-child(2){right:17%;top:34%;font-size:96px;animation-delay:.6s}.float span:nth-child(3){right:4%;top:64%;animation-delay:1.2s}
+.cats,.filters{display:flex;gap:16px;overflow-x:auto;padding:6px 4px}
+.cat,.cat:hover{display:grid;justify-items:center;gap:8px;min-width:92px;padding:0;background:none;color:var(--ink);box-shadow:none}
+.cat span{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;font-size:44px;background:#fff;box-shadow:var(--sh);border:3px solid transparent;transition:.25s}.cat:hover span,.cat.on span{border-color:var(--o);transform:scale(1.08) rotate(-6deg)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}.filters{gap:8px}.filters button{white-space:nowrap;padding:8px 14px;border-radius:99px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.dish{display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:#fff;box-shadow:var(--sh);transition:.25s;animation:rise .45s backwards}.dish:hover{transform:translateY(-8px);box-shadow:0 22px 44px #3a1c0f26}
+.art{position:relative;height:150px;display:grid;place-items:center;background:linear-gradient(135deg,#ffd9a0,#ff9a76)}.a1{background:linear-gradient(135deg,#d7f5b8,#7fd3a8)}.a2{background:linear-gradient(135deg,#ffd1e1,#c9a7ff)}
+.art span{display:grid;place-items:center;width:108px;height:108px;border-radius:50%;background:#fff;font-size:60px;box-shadow:0 10px 24px #0002,inset 0 0 0 8px #f6f3f0;transition:.4s}.dish:hover .art span{transform:rotate(14deg) scale(1.12)}
+.art em{position:absolute;left:12px;bottom:10px;padding:2px 10px;border-radius:99px;background:#fff;font-style:normal;font-size:12px;font-weight:700}
+.info{display:grid;gap:6px;padding:14px;flex:1;align-content:start}h3{font-size:16px;line-height:1.3}small,details{color:var(--soft);font-size:13px;overflow-wrap:anywhere}
+.rating{margin-right:8px;padding:2px 8px;border-radius:8px;background:#178a4c;color:#fff;font-size:12px;font-weight:700}
+.buy{display:flex;justify-content:space-between;align-items:center;font-size:18px}
+.panel{position:sticky;top:88px;align-self:start;height:calc(100vh - 108px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:28px;box-shadow:var(--sh)}
+.phead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;color:#fff;background:linear-gradient(120deg,#2b1055,#7a1f5c)}.phead .x{display:none;padding:4px 10px;background:#fff2}
+.log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:16px;background:#faf8fb}
+.msg{align-self:flex-start;flex-shrink:0;max-width:90%;padding:11px 15px;border-radius:18px 18px 18px 4px;background:#fff;box-shadow:var(--sh);white-space:pre-wrap;animation:rise .3s}.me{align-self:flex-end;background:var(--o);color:#fff;border-radius:18px 18px 4px 18px}
+.card{display:grid;gap:6px;flex-shrink:0;padding:14px;border-radius:18px;background:#fff;border:1.5px solid var(--line);animation:rise .3s}.card h2{font-size:16px}
+.cart{max-height:34%;overflow-y:auto;display:grid;gap:8px;padding:12px 16px;border-top:2px dashed #ffd3c0;background:#fff9f5}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qty{display:flex;align-items:center;gap:8px;font-size:15px}.qty button{width:30px;height:30px;padding:0;border-radius:10px}
+.say{display:flex;gap:8px;padding:12px}
+.typing{display:flex;gap:5px;padding:12px}.typing i{width:8px;height:8px;border-radius:50%;background:var(--o);animation:bob .4s infinite alternate}.typing i:nth-child(2){animation-delay:.13s}.typing i:nth-child(3){animation-delay:.26s}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.steps span{border-top:6px solid var(--line);font-size:10px}.steps .done{border-color:#178a4c;font-weight:700}
+.skel{min-height:90px;background:linear-gradient(90deg,#fff 30%,#f6eee9 50%,#fff 70%) 0 0/200% 100%;animation:shim 1.2s linear infinite}.dish.skel{min-height:280px}
+.toast{position:fixed;left:24px;bottom:24px;z-index:40;padding:13px 20px;border-radius:14px;background:var(--ink);color:#fff;animation:rise .3s}
+button.fab{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}@keyframes bob{to{transform:translateY(-12px)}}@keyframes shim{to{background-position:-200% 0}}
+@media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr);padding-bottom:90px}.float{display:none}.panel{position:fixed;z-index:30;inset:10% 0 0;height:auto;transform:translateY(110%);visibility:hidden;transition:.35s}.panel.open{transform:none;visibility:visible}.phead .x{display:block}button.fab{display:block;position:fixed;right:18px;bottom:18px;z-index:25}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"></script>
+<script>
+const {useState,useEffect,useRef}=React,html=htm.bind(React.createElement);
+const STEPS=['PLACED','ACCEPTED','PREPARING','OUT_FOR_DELIVERY','DELIVERED'];
+const ART=[[/biryani|rice/i,'🍛'],[/dosa|paratha/i,'🫓'],[/paneer/i,'🧀'],[/chicken/i,'🍗'],[/fish|prawn|crab/i,'🦐'],[/egg/i,'🍳'],[/noodle|momo|manchurian/i,'🍜'],[/roll|dabeli/i,'🌯'],[/jamun|brownie|custard|kheer|chikki|halwa/i,'🍨'],[/pizza/i,'🍕'],[/burger|pav/i,'🍔']];
+const art=n=>(ART.find(a=>a[0].test(n))||[0,'🍲'])[1];
+let seq=0;
+async function api(path,token,opt={}){const r=await fetch(path,{...opt,headers:{'content-type':'application/json',authorization:'Bearer '+token}});
+if(r.status===401&&token){sessionStorage.clear();location.reload()}
+if(!r.ok)throw Error((await r.json().catch(()=>({}))).error||'That did not work. Try again.');return r}
+async function lines(r,fn){const rd=r.body.getReader(),dec=new TextDecoder();let buf='';for(;;){const{done,value}=await rd.read();if(done)return;buf+=dec.decode(value,{stream:true});const l=buf.split('\n');buf=l.pop();l.filter(x=>x.trim()).forEach(x=>fn(JSON.parse(x.replace(/^data: /,''))))}}
+
+function Auth({onToken}){
+const [f,set]=useState({email:'',password:'',diet:'veg',city:'Bengaluru',allergens:'',budget:500,address:''}),[err,setErr]=useState('');
+const field=(k,p)=>html`<input ...${p} value=${f[k]} onChange=${e=>set({...f,[k]:e.target.value})}/>`;
+const pick=(k,list)=>html`<select aria-label=${k} value=${f[k]} onChange=${e=>set({...f,[k]:e.target.value})}>${list.map(o=>html`<option key=${o}>${o}</option>`)}</select>`;
+async function submit(e){e.preventDefault();const kind=e.nativeEvent.submitter.value,{email,password,...p}=f;
+const body={email,password};if(kind==='signup')body.profile={...p,budget:+p.budget,allergens:p.allergens.split(',').filter(Boolean)};
+try{onToken((await(await api('/api/'+kind,'',{method:'POST',body:JSON.stringify(body)})).json()).token)}catch(x){setErr(x.message)}}
+return html`<form id="auth" onSubmit=${submit}><h2>Tell Genie what you’re craving</h2>
+${field('email',{type:'email',placeholder:'Email',required:true})}${field('password',{type:'password',placeholder:'Password (8+ characters)',required:true})}
+<small>Profile, needed only to sign up</small>${pick('diet',['veg','jain','eggetarian','nonveg'])}${pick('city',['Bengaluru','Mumbai','Delhi','Hyderabad','Chennai','Pune'])}
+${field('allergens',{placeholder:'Allergies, comma separated'})}${field('budget',{type:'number','aria-label':'Budget in rupees'})}${field('address',{placeholder:'Delivery address'})}
+<button value="login">Log in</button><button value="signup" className="alt">Sign up</button><p id="err" role="alert">${err}</p></form>`}
+
+function Qty({n,set}){return html`<div className="qty"><button className="alt" aria-label="Remove one" onClick=${()=>set(n-1)}>−</button><b>${n}</b><button className="alt" aria-label="Add one" onClick=${()=>set(n+1)}>+</button></div>`}
+
+function Tracker({id,token,fail}){
+const [o,set]=useState(null);
+useEffect(()=>{const c=new AbortController();api(`/api/orders/${id}/events`,token,{signal:c.signal}).then(r=>lines(r,set)).catch(e=>{if(!c.signal.aborted)fail(e.message)});return()=>c.abort()},[id]);
+if(!o)return html`<div className="card skel"/>`;const at=STEPS.indexOf(o.status);
+return html`<div className="card"><h2>${o.status==='CANCELLED'?'Order cancelled':o.status==='DELIVERED'?'Delivered. Enjoy! 🎉':'Your food is on its way 🛵'}</h2><small>Order ${id}, ₹${o.total}</small>
+${at>=0&&html`<div className="steps">${STEPS.map((s,i)=>html`<span key=${s} className=${i<=at?'done':''}>${s.replaceAll('_',' ').toLowerCase()}</span>`)}</div>`}
+${at>=0&&at<2&&html`<button className="alt" onClick=${()=>api('/api/orders/'+id,token,{method:'DELETE'}).catch(e=>fail(e.message))}>Cancel order</button>`}</div>`}
+
+const CATS=[['🍛','Biryani'],['🫓','Dosa'],['🧀','Paneer'],['🌯','Roll'],['🍜','Noodles'],['🍨','Jamun'],['🍗','Chicken']];
+const FILTERS=[['All',{}],['Under ₹200',{max_price:200}],['In 30 min',{max_eta:30}],['Rated 4.5+',{min_rating:4.5}]];
+const Logo=()=>html`<span className="logo"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#ff5a1f"/><path d="M9 26h22c0 7-5 11-11 11S9 33 9 26zm21 1 12-8-7 14zM13 38h14v3H13z" fill="#fff"/><path d="M27 6l2.5 6.5L36 15l-6.500 2.5L27 24l-2.5-6.500L18 15l6.500-2.5z" fill="#ffd54a"/></svg><span>twiggy<i>genie</i></span></span>`;
+
+function Shop({token}){
+const [items,setItems]=useState([]),[cart,setCart]=useState({items:[],total:0}),[busy,setBusy]=useState(false),[text,setText]=useState(''),[ask,setAsk]=useState(''),[toast,setToast]=useState('');
+const [dishes,setDishes]=useState(null),[picks,setPicks]=useState(false),[q,setQ]=useState(''),[flt,setFlt]=useState(0),[open,setOpen]=useState(false);
+const log=useRef(),grid=useRef(),lock=useRef(false),orders=useRef(new Set());
+const push=x=>setItems(a=>[...a,{key:++seq,...x}]);
+const fail=m=>{setToast(m.replace(' (qty=0)',''));setTimeout(()=>setToast(''),3500)};
+const setQty=(id,n)=>api(`/api/cart?dish_id=${id}&qty=${n}`,token,{method:'POST'}).then(r=>r.json()).then(setCart).catch(e=>fail(e.message));
+useEffect(()=>{api('/api/cart',token).then(r=>r.json()).then(setCart).catch(e=>fail(e.message))},[]);
+useEffect(()=>{setDishes(null);setPicks(false);api('/api/search?'+new URLSearchParams({query:q,...FILTERS[flt][1]}),token).then(r=>r.json()).then(setDishes).catch(e=>{setDishes([]);fail(e.message)})},[q,flt]);
+useEffect(()=>{log.current.scrollTo({top:log.current.scrollHeight,behavior:'smooth'})},[items,busy]);
+async function send(message){if(lock.current||!message.trim())return;lock.current=true;setBusy(true);setOpen(true);setText('');setAsk('');push({type:'me',text:message});
+const trace=++seq;setItems(a=>[...a,{key:trace,type:'trace',steps:[]}]);
+try{await lines(await api('/api/chat',token,{method:'POST',body:JSON.stringify({message})}),e=>{
+if(e.type==='cart')return setCart(e);if(e.type==='reply')return push({type:'bot',text:e.text});
+setItems(a=>a.map(x=>x.key===trace?{...x,steps:[...x.steps,`${e.ok?'✓':'✗'} ${e.name} ${JSON.stringify(e.args)} ${e.note}`]}:x));
+const d=e.data;if(!e.ok||!d)return;
+if(d.result&&d.result.length){setDishes(d.result);setPicks(true);push({type:'picks',n:d.result.length})}
+if(e.name==='preview_order')push({type:'preview',d});
+if(d.order_id&&!orders.current.has(d.order_id)){orders.current.add(d.order_id);push({type:'order',id:d.order_id})}})}catch(x){fail(x.message)}
+lock.current=false;setBusy(false)}
+const last=[...items].reverse().find(x=>x.type==='preview'||x.type==='me'&&x.text==='yes');
+const count=cart.items.reduce((n,i)=>n+i.qty,0);
+function view(x){
+if(x.type==='me'||x.type==='bot')return html`<div key=${x.key} className=${x.type==='me'?'msg me':'msg'}>${x.text.replaceAll('**','')}</div>`;
+if(x.type==='trace')return x.steps.length?html`<details key=${x.key}><summary>Steps Genie took</summary>${x.steps.map((s,i)=>html`<div key=${i}>${s}</div>`)}</details>`:null;
+if(x.type==='picks')return html`<button key=${x.key} className="alt" onClick=${()=>{setOpen(false);grid.current.scrollIntoView({behavior:'smooth'})}}>See the ${x.n} dishes Genie found</button>`;
+if(x.type==='order')return html`<${Tracker} key=${x.key} id=${x.id} token=${token} fail=${fail}/>`;
+return html`<div key=${x.key} className="card"><h2>Confirm your order</h2>${x.d.items.map(i=>html`<div key=${i.dish_id}>${i.qty} × ${i.name}, ₹${i.qty*i.price}</div>`)}<b>Total ₹${x.d.total}</b>${x.d.over_budget&&html`<small>This is above your usual budget.</small>`}<button disabled=${busy||last!==x} onClick=${()=>send('yes')}>Yes, place order</button></div>`}
+function dish(d,i){const n=cart.items.find(c=>c.dish_id===d.dish_id)?.qty;
+return html`<article key=${d.dish_id} className="dish" style=${{animationDelay:i*50+'ms'}}><div className=${'art a'+i%3}><span>${art(d.name)}</span><em>${d.eta_min} min</em></div><div className="info"><h3>${picks?i+1+'. ':''}${d.name}</h3><small>${d.restaurant}</small><div><span className="rating">★ ${d.rating}</span>${'🌶'.repeat(+d.spice)}</div></div><div className="info buy"><b>₹${d.price}</b>${n?html`<${Qty} n=${n} set=${v=>setQty(d.dish_id,v)}/>`:html`<button className="alt" onClick=${()=>setQty(d.dish_id,1)}>ADD</button>`}</div></article>`}
+return html`<div className="layout"><main>
+<section className="hero"><h2>Hungry?<br/>Make a wish.</h2><p>Genie finds it, respects your allergies and waits for your yes.</p>
+<form className="search" onSubmit=${e=>{e.preventDefault();send(ask)}}><input aria-label="Ask Genie" value=${ask} onChange=${e=>setAsk(e.target.value)} placeholder="Spicy food under ₹300"/><button>Ask Genie</button></form>
+<div className="float" aria-hidden="true"><span>🍕</span><span>🍛</span><span>🥟</span></div></section>
+<h2>What’s on your mind?</h2><div className="cats">${CATS.map(([i,t])=>html`<button key=${t} className=${q===t?'cat on':'cat'} onClick=${()=>setQ(q===t?'':t)}><span>${i}</span>${t}</button>`)}</div>
+<div className="bar" ref=${grid}><h2>${picks?'Genie’s picks for you':q?'Results for '+q:'Top rated near you'}</h2><div className="filters">${FILTERS.map(([t],i)=>html`<button key=${t} className=${flt===i?'':'alt'} onClick=${()=>setFlt(i)}>${t}</button>`)}</div></div>
+<div className="grid">${!dishes?[1,2,3,4,5,6].map(i=>html`<div key=${i} className="dish skel"/>`):dishes.length?dishes.map(dish):html`<p>Nothing here fits your diet and filters. Try another.</p>`}</div></main>
+<aside className=${open?'panel open':'panel'}><div className="phead"><b>🧞 Genie</b><button className="x" aria-label="Close" onClick=${()=>setOpen(false)}>✕</button></div>
+<div className="log" ref=${log} aria-live="polite">${!items.length&&html`<div className="msg">Hi! What do you feel like eating?</div>`}${items.map(view)}${busy&&html`<div className="typing"><i/><i/><i/></div>`}</div>
+${count>0&&html`<div className="cart">${cart.items.map(i=>html`<div key=${i.dish_id} className="row"><small>${i.name}, ₹${i.price*i.qty}</small><${Qty} n=${i.qty} set=${v=>setQty(i.dish_id,v)}/></div>`)}<button disabled=${busy} onClick=${()=>send('Preview my order')}>Review order, ₹${cart.total}</button></div>`}
+<form className="say" onSubmit=${e=>{e.preventDefault();send(text)}}><input aria-label="Message" value=${text} onChange=${e=>setText(e.target.value)} placeholder="Message Genie"/><button disabled=${busy}>Send</button></form></aside>
+<button className="fab" onClick=${()=>setOpen(true)}>🧞 Ask Genie${count?` (${count})`:''}</button>
+${toast&&html`<div className="toast" role="alert">${toast}</div>`}</div>`}
+
+function App(){const [token,set]=useState(sessionStorage.getItem('t'));
+return html`<nav><${Logo}/>${token&&html`<button className="alt" onClick=${()=>{sessionStorage.clear();location.reload()}}>Log out</button>`}</nav>
+${token?html`<${Shop} token=${token}/>`:html`<${Auth} onToken=${t=>{sessionStorage.setItem('t',t);set(t)}}/>`}`}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+</script></body></html>
